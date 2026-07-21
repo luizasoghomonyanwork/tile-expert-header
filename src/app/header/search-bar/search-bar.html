@@ -1,0 +1,37 @@
+@if (variant() === 'header') {
+  <!-- свёрнутое состояние: только иконка -->
+  <button
+    class="search__icon-btn"
+    type="button"
+    aria-label="Открыть поиск"
+    [attr.aria-expanded]="state.searchExpanded()"
+    (click)="onIconClick()"
+  >
+    <app-icon name="search" />
+  </button>
+}
+
+<div class="search__field">
+  <app-icon class="search__field-icon" name="search" />
+  <input
+    #searchInput
+    class="search__input"
+    type="search"
+    placeholder="Поиск плитки: коллекция, бренд, страна…"
+    autocomplete="off"
+    [value]="state.searchQuery()"
+    (focus)="onFocus()"
+    (click)="onFocus()"
+    (input)="onInput($event)"
+  />
+  @if (state.searchQuery()) {
+    <button class="search__clear" type="button" aria-label="Очистить" (click)="clear()">
+      <app-icon name="close" />
+    </button>
+  }
+  @if (variant() === 'header') {
+    <button class="search__close" type="button" aria-label="Закрыть поиск" (click)="close()">
+      <app-icon name="close" />
+    </button>
+  }
+</div>

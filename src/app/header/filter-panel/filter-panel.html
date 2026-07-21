@@ -1,0 +1,42 @@
+<form class="filters" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="filters__grid">
+    <span class="filters__label" id="filters-collection-label">Искать в</span>
+    <div class="filters__field">
+      <app-icon class="filters__field-icon" name="search" />
+      <input
+        class="filters__input"
+        type="text"
+        formControlName="collection"
+        placeholder="Коллекция или производитель"
+        aria-labelledby="filters-collection-label"
+      />
+    </div>
+
+    <span class="filters__label">Категория</span>
+    <div class="filters__checks" formGroupName="categories">
+      @for (c of categories; track c.key) {
+        <label class="checkbox">
+          <input type="checkbox" [formControlName]="c.key" />
+          <span class="checkbox__box"></span>
+          <span>{{ c.label }}</span>
+        </label>
+      }
+    </div>
+
+    <span class="filters__label">Цена</span>
+    <div class="filters__checks" formGroupName="price">
+      @for (p of prices; track p.key) {
+        <label class="checkbox">
+          <input type="checkbox" [formControlName]="p.key" />
+          <span class="checkbox__box"></span>
+          <span>{{ p.label }}</span>
+        </label>
+      }
+    </div>
+  </div>
+
+  <div class="filters__footer">
+    <a class="filters__advanced" href="#" (click)="$event.preventDefault()">Расширенный поиск</a>
+    <button class="filters__submit" type="submit">Найти</button>
+  </div>
+</form>

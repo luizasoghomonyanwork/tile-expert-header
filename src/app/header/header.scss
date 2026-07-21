@@ -1,0 +1,154 @@
+:host {
+  display: block;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--c-blue);
+}
+
+.header__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 1440px;
+  margin: 0 auto;
+  height: var(--header-h);
+  padding: 0 24px;
+}
+
+.header__burger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius);
+  color: var(--c-white);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+}
+
+.header__logo {
+  flex: 0 0 auto;
+  margin-right: 8px;
+}
+
+/* средняя зона: меню и поверх него — разворачивающийся поиск */
+.header__middle {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+}
+
+.header__nav {
+  transition: opacity var(--transition);
+}
+
+/* при развёрнутом поиске меню плавно скрывается */
+.header--search-open .header__nav {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.header__info,
+.header__search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 40px;
+  border-radius: var(--radius);
+  color: var(--c-white);
+  transition: background var(--transition);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+}
+
+.header__spacer {
+  flex: 1;
+}
+
+/* ---------- mobile ---------- */
+
+@media (max-width: 1023px) {
+  .header__inner {
+    height: var(--header-h-mobile);
+    padding: 0 8px 0 12px;
+    gap: 8px;
+  }
+
+  .header__burger {
+    display: inline-flex;
+  }
+
+  .header__logo {
+    margin-right: 0;
+    margin-left: 12px;
+  }
+}
+
+/* ---------- полноэкранный оверлей поиска (mobile) ---------- */
+
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--c-white);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.search-overlay__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--c-border-light);
+  position: sticky;
+  top: 0;
+  background: var(--c-white);
+  z-index: 1;
+}
+
+.search-overlay__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius);
+  color: var(--c-text-secondary);
+  flex: 0 0 auto;
+
+  &:hover {
+    background: var(--c-bg);
+  }
+}
+
+.search-overlay__bar {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-overlay__cancel {
+  flex: 0 0 auto;
+  padding: 8px 10px;
+  color: var(--c-blue);
+  border-radius: var(--radius);
+
+  &:hover {
+    background: var(--c-bg);
+  }
+}

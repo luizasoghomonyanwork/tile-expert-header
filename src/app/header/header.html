@@ -1,0 +1,42 @@
+<header class="header" [class.header--search-open]="state.searchExpanded()">
+  <div class="header__inner">
+    <button class="header__burger" type="button" aria-label="Меню">
+      <app-icon name="burger" />
+    </button>
+
+    <app-logo class="header__logo" />
+
+    <!-- desktop: меню + разворачивающийся поиск + панель фильтров -->
+    @if (state.isDesktop()) {
+      <div class="header__middle">
+        <app-nav-menu class="header__nav" />
+        <app-search-bar />
+        <app-filter-panel />
+      </div>
+      <button class="header__info" type="button" aria-label="Справка">
+        <app-icon name="info" />
+      </button>
+    } @else {
+      <span class="header__spacer"></span>
+      <button class="header__search-btn" type="button" aria-label="Поиск" (click)="state.openSearch()">
+        <app-icon name="search" />
+      </button>
+    }
+
+    <app-header-actions />
+  </div>
+</header>
+
+<!-- mobile: полноэкранный оверлей поиска -->
+@if (!state.isDesktop() && state.searchExpanded()) {
+  <div class="search-overlay">
+    <div class="search-overlay__top">
+      <button class="search-overlay__back" type="button" aria-label="Назад" (click)="state.closeSearch()">
+        <app-icon name="arrow-left" />
+      </button>
+      <app-search-bar class="search-overlay__bar" variant="overlay" />
+      <button class="search-overlay__cancel" type="button" (click)="state.closeSearch()">Отмена</button>
+    </div>
+    <app-filter-panel class="search-overlay__filters" variant="sheet" />
+  </div>
+}

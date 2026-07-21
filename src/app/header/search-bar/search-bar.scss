@@ -1,0 +1,126 @@
+:host {
+  display: block;
+}
+
+/* ---------- вариант в шапке (desktop) ---------- */
+
+:host(:not(.search--overlay)) {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: 44px;
+  transition: width var(--transition);
+
+  .search__icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 40px;
+    border-radius: var(--radius);
+    color: var(--c-white);
+    transition: background var(--transition), opacity var(--transition);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+  }
+
+  .search__field {
+    position: absolute;
+    inset: 50% 0 auto 0;
+    transform: translateY(-50%);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition), visibility var(--transition);
+  }
+}
+
+/* развёрнутое состояние: инпут на всю ширину зоны меню */
+:host(.search--expanded:not(.search--overlay)) {
+  width: 100%;
+
+  .search__icon-btn {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .search__field {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* ---------- общее поле ввода ---------- */
+
+.search__field {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  background: var(--c-white);
+  border-radius: var(--radius);
+  padding: 0 8px 0 12px;
+  gap: 8px;
+}
+
+.search__field-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--c-text-tertiary);
+}
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--c-text);
+  height: 100%;
+
+  &::placeholder {
+    color: var(--c-placeholder);
+  }
+
+  /* убираем системный крестик, есть свой */
+  &::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+
+.search__clear,
+.search__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius);
+  color: var(--c-text-tertiary);
+  transition: color var(--transition), background var(--transition);
+
+  app-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    color: var(--c-text);
+    background: var(--c-bg);
+  }
+}
+
+/* ---------- вариант в оверлее (mobile) ---------- */
+
+:host(.search--overlay) {
+  width: 100%;
+
+  .search__field {
+    border: 1px solid var(--c-border);
+  }
+
+  .search__field:focus-within {
+    border-color: var(--c-blue);
+  }
+}
