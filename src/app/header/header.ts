@@ -41,8 +41,18 @@ export class Header {
   }
 
   protected onDocumentPointerDown(event: Event): void {
+    if (!this.state.searchExpanded()) {
+      return;
+    }
+    // в некоторых встраиваемых webview target события деградирует до <html>;
+    // восстанавливаем реальный элемент под курсором через hit-test
+    const { clientX, clientY } = event as PointerEvent;
+    const target =
+      event.target === document.documentElement
+        ? document.elementFromPoint(clientX, clientY)
+        : (event.target as Node);
     // клик вне шапки сворачивает поиск и фильтры
-    if (this.state.searchExpanded() && !this.host.nativeElement.contains(event.target as Node)) {
+    if (!target || !this.host.nativeElement.contains(target)) {
       this.state.closeSearch();
     }
   }
